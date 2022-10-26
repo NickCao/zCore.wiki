@@ -5,6 +5,7 @@
 * 10.21 无论如何修改以及查阅qemu文档配置网卡都不能修改mac地址以及ip地址，推测zCore代码有问题。
 * 10.20 上课沟通报告了目前已经将qemu连到一个虚拟交换机中，但是却地址冲突的进度。被老师要求写文档。
 * 10.19 重新编译qemu，打开--enable-vde开关以支持vde。遇到bug`C header 'libvdeplug.h not found'`，队友猜测Debian 把vde2和这个包拆开了，安装libvdeplug-dev包后成功解决问题，运行`qemu-system-riscv64 -netdev help`发现已经支持vde后端。通过dump包测试发现多个qemu机器mac以及ip地址冲突，仍然无法通讯，但是已经可以冲突，说明在一个局域网中。
+* 具体方法为在ubuntu 20.04环境中运行`vde_switch -F -sock /tmp/myswitch`模拟交换机 ，qemu网络参数为`-netdev vde,id=net1,sock=/tmp/myswitch`连接交换机。
 * 10.18 通过尝试以及阅读文档，猜测qemu 在默认版本中不支持vde，运行`qemu-system-riscv64 -netdev help`查看netdev支持的后端类型，发现确实是这样。
 * 10.17 安装vde2包，阅读[vde文档](https://github.com/virtualsquare/vde-2)，在ubuntu 20.04 环境运行成功vde_switch模拟交换机，但无法与qemu通讯，dump网卡上的包之后猜测是qemu的问题。
 * 10.16 在zCore中编写出一个简单版本的TCP服务器用于测试网络。尝试在zCore中查看info!，至今失败。。。
