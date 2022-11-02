@@ -13,7 +13,7 @@
 * 10.14 查询VDE文档，发现没啥文档讲述如何连接qemu。和队友讨论不同zCore如何做出服务器与客户端的差异，决定可以之后编译时传入参数。
 * 10.13 中期报告，成功让三个zCore与WSL环境里的server.py TCP服务器通讯，但老师要求要把分布式master节点也放到zCore里跑，和同学研究，尝试通过VDE技术路线达成让qemu里面zCore相互通讯的网络环境。
 * 10.12 成功连通zCore网络端口与WSL网络端口，使得server.py和zCore可以通讯，具体配置方式见https://www.qemu.org/docs/master/system/qemu-manpage.html中netdev的讲解。
-* 简单而言可以通过qemu配置`-netdev user,id=net1,guestfwd=tcp:10.0.2.100:1234-tcp:127.0.0.1:1234`(注意不能有空格)能够使得zCore连接10.0.2.100:1234的包转发到WSL地址为127.0.0.1:1234的TCP服务器上，通过qemu配置`-netdev user,id=net1,hostfwd=tcp::1234-:1234` 能够使得WSL的客户端连接zCore的TCP服务器的1234端口。
+* 简单而言可以通过qemu配置`-netdev user,id=net1,guestfwd=tcp:10.0.2.100:1234-tcp:127.0.0.1:1234`(注意不能有空格)能够使得zCore连接10.0.2.100:1234的包转发到WSL地址为127.0.0.1:1234的TCP服务器上，通过qemu配置`-netdev user,id=net1,hostfwd=tcp::1234-10.0.2.16:1234` 能够使得WSL的客户端连接zCore的ip地址为10.0.2.16的TCP服务器的1234端口。
 * 10.11 发现修改的编译选项完全没运行，了解后得知使用cargo xtask运行的编译选项在`xtask/src/build.rs`里面，更改后成功调试。
 * 10.10 网络通讯难以调试，查看[qemu Networking 文档](https://wiki.qemu.org/Documentation/Networking) 成功把网卡上的网络包dump到文件里，具体方式为在qemu编译时增加`-object filter-dump,id=f1,netdev=net1,file=dump.dat`
 * 10.9 尝试探寻zCore网络与WSL网络端口通信方式，编写server.py作为master服务器，尝试与zCore内核通讯。
